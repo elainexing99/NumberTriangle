@@ -89,6 +89,7 @@ public class NumberTriangle {
      */
     public int retrieve(String path) {
         // TODO implement this method
+
         return -1;
     }
 
@@ -109,23 +110,46 @@ public class NumberTriangle {
         InputStream inputStream = NumberTriangle.class.getClassLoader().getResourceAsStream(fname);
         BufferedReader br = new BufferedReader(new InputStreamReader(inputStream));
 
-
-        // TODO define any variables that you want to use to store things
-
         // will need to return the top of the NumberTriangle,
         // so might want a variable for that.
         NumberTriangle top = null;
 
         String line = br.readLine();
+        String[] lineSplitPrev = {" "};
+        NumberTriangle[] prevArray;
+        NumberTriangle[] array;
+
+        if(line != null) {
+            lineSplitPrev = line.split(" ");
+
+        }
+        prevArray = new NumberTriangle[lineSplitPrev.length];
+        for(int i = 0; i < lineSplitPrev.length; i++) {
+            prevArray[i] = new NumberTriangle(Integer.parseInt(lineSplitPrev[i]));
+        }
+        top = prevArray[0];
+
+        //read the next line
+        line = br.readLine();
         while (line != null) {
+            String[] lineSplit = line.split(" ");
 
-            // remove when done; this line is included so running starter code prints the contents of the file
-            System.out.println(line);
+            //define NumberTriangle arrays for the previous and current line
+            array = new NumberTriangle[lineSplit.length];
 
-            // TODO process the line
+            for(int j = 0; j < lineSplit.length;j++) {
+                array[j] = new NumberTriangle(Integer.parseInt(lineSplit[j]));
+            }
 
-            //read the next line
+            for(int k = 0; k < prevArray.length - 1; k++) {
+
+                prevArray[k].setLeft(array[k]);
+                prevArray[k].setRight(array[k+1]);
+
+            }
+            prevArray = array;
             line = br.readLine();
+
         }
         br.close();
         return top;
