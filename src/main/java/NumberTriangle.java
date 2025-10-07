@@ -92,12 +92,11 @@ public class NumberTriangle {
         if(path.isEmpty()) {
             return this.getRoot();
         }
-
         //recursive cases
         else if(path.charAt(0) == 'l'){
              return this.left.retrieve(path.substring(1));
         }
-        else{
+        else {
              return this.right.retrieve(path.substring(1));
         }
 
